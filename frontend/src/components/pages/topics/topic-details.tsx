@@ -294,11 +294,12 @@ class TopicDetails extends PageComponent<{ topicName: string }> {
         () => topic,
         'partitions',
         'viewPartitions',
-        <Flex gap={1}>
-          Partitions
+        <Flex gap={1} key="partitions-title">
+          <span key="label">Partitions</span>
           {!!leaderLessPartitionIds && (
             <Tooltip
               hasArrow
+              key="leaderless"
               label={`This topic has ${leaderLessPartitionIds.length} ${leaderLessPartitionIds.length === 1 ? 'a leaderless partition' : 'leaderless partitions'}`}
               placement="top"
             >
@@ -310,6 +311,7 @@ class TopicDetails extends PageComponent<{ topicName: string }> {
           {!!underReplicatedPartitionIds && (
             <Tooltip
               hasArrow
+              key="under-replicated"
               label={`This topic has ${underReplicatedPartitionIds.length} ${underReplicatedPartitionIds.length === 1 ? 'an under-replicated partition' : 'under-replicated partitions'}`}
               placement="top"
             >

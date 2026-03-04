@@ -14,7 +14,7 @@ import { formatPipelineError } from '../errors';
 
 const { ToastContainer, toast } = createStandaloneToast();
 
-const returnSecretTab = '/connect-clusters?defaultTab=redpanda-connect-secret';
+const RP_CONNECT_RETURN_TAB = '/connect-clusters?defaultTab=redpanda-connect-secret';
 
 @observer
 class RpConnectSecretUpdate extends PageComponent<{ secretId: string }> {
@@ -41,7 +41,7 @@ class RpConnectSecretUpdate extends PageComponent<{ secretId: string }> {
 
   cancel() {
     this.secret = '';
-    appGlobal.historyPush(returnSecretTab);
+    appGlobal.historyPush(RP_CONNECT_RETURN_TAB);
   }
 
   updateSecret() {
@@ -65,7 +65,7 @@ class RpConnectSecretUpdate extends PageComponent<{ secretId: string }> {
           id: 'secret-update-success',
         });
         pipelinesApi.refreshPipelines(true);
-        appGlobal.historyPush(returnSecretTab);
+        appGlobal.historyPush(RP_CONNECT_RETURN_TAB);
       })
       .catch((err) => {
         toast({
